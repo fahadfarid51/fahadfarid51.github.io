@@ -82,6 +82,13 @@ b.hl{color:var(--acc2);font-weight:500}
 .pub .a{color:var(--mut);font-size:12.5px;display:block}
 .pub .doi{color:var(--acc2);font-size:12.5px;display:inline-block;margin-top:8px}
 
+.cmp{width:100%;max-width:var(--measure);border-collapse:collapse;margin-top:16px;font-size:12.5px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp th{color:var(--mut);font-weight:500;background:var(--bar)}
+.cmp td{background:var(--bg)}
+.cmp td:first-child{color:var(--fg);white-space:nowrap}
+.cmp tr.win td:first-child{color:var(--acc)}
+.cmpw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:var(--measure)}
 /* pointer trail */
 .tr{position:fixed;pointer-events:none;z-index:9999;font-size:13px;color:var(--acc);
     transform:translate(-50%,-50%);animation:trf .75s ease-out forwards;will-change:transform,opacity}
@@ -109,6 +116,33 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:20px clamp(20px,
   <main>
 
     <p class="pr">fahad:~/projects$ ls -la<span class="cur"></span></p>
+
+    <div class="blk">
+      <div class="hd"><span class="ver">in progress</span><span class="dt">Dec 2026</span></div>
+      <h2>complaint-intel</h2>
+      <p class="org">Python &middot; DeBERTa &middot; LoRA &middot; RAG &middot; Claude API &middot; MCP &middot; A2A &middot; Docker</p>
+      <p class="ld">Banks have to categorise, prioritise and answer every regulator-routed complaint on a
+      deadline. Should that triage use a Fine-Tuned small model, RAG over a large one, or both? I am
+      measuring it on real CFPB complaints, Dec 2011 to Aug 2026, with an out-of-time test set.</p>
+      <div class="cmpw"><table class="cmp">
+        <tr><th>approach</th><th>what changes</th><th>knowledge lives in</th><th>cites cases</th><th>cost per call</th></tr>
+        <tr><td>zero-shot LLM</td><td>nothing</td><td>the prompt</td><td>no</td><td>high</td></tr>
+        <tr><td>few-shot LLM</td><td>nothing</td><td>fixed examples</td><td>no</td><td>high</td></tr>
+        <tr><td>RAG + LLM</td><td>an index</td><td>similar past complaints</td><td>yes</td><td>high</td></tr>
+        <tr><td>fine-tuned DeBERTa</td><td>model weights</td><td>the weights</td><td>no</td><td>low</td></tr>
+        <tr class="win"><td>hybrid</td><td>both</td><td>weights + index</td><td>yes</td><td>low, RAG only when unsure</td></tr>
+      </table></div>
+      <ul>
+        <li>Scored on Macro-F1, Rare-Class F1, Calibration, share of complaints Auto-Routed at 95% precision,
+            p95 latency and LLM cost per 1,000 complaints.</li>
+        <li>A Learning Curve (100 to all labels) to find where Fine-Tuning starts to beat RAG.</li>
+        <li>LoRA fact extractor distilled from a teacher LLM, and a calibrated Outcome-Risk model with PSI monitoring.</li>
+        <li>Served as an MCP server and four A2A agents (Intake, Risk, Precedent, Response) that end at a
+            human approval gate.</li>
+      </ul>
+      <div class="tg"><span>Fine-Tuning vs RAG</span><span>MCP</span><span>A2A</span><span>LoRA</span><span>Calibration</span><span>Real Data</span></div>
+      <span class="res">Benchmark results pending the first full run. <a href="https://github.com/fahadfarid51/complaint-intel" style="text-decoration:underline">github.com/fahadfarid51/complaint-intel &#8599;</a></span>
+    </div>
 
     <div class="blk">
       <div class="hd"><span class="ver">running daily</span><span class="dt">Aug 2026</span></div>
