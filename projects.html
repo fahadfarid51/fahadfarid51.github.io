@@ -141,7 +141,16 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:20px clamp(20px,
             human approval gate.</li>
       </ul>
       <div class="tg"><span>Fine-Tuning vs RAG</span><span>MCP</span><span>A2A</span><span>LoRA</span><span>Calibration</span><span>Real Data</span></div>
-      <span class="res">Benchmark results pending the first full run. <a href="https://github.com/fahadfarid51/complaint-intel" style="text-decoration:underline">github.com/fahadfarid51/complaint-intel &#8599;</a></span>
+      <div class="kv">
+        <div><b>1.13M</b><span>real CFPB complaints, Jan 2024 &ndash; Jun 2026, after de-duplication</span></div>
+        <div><b>81.3%</b><span>Fine-Tuned RoBERTa accuracy on out-of-time test months</span></div>
+        <div><b>80.6%</b><span>TF-IDF baseline: same Macro-F1, 27&times; faster</span></div>
+        <div><b>0.858</b><span>Outcome-Risk ROC-AUC, out-of-time</span></div>
+      </div>
+      <p class="ld" style="margin-top:16px">First finding: Fine-Tuning needed ~10,000 labels to become useful (37% accuracy at 1,000,
+      75% at 10,000, 81% at 100,000) and then barely beat a linear baseline, which points to a ceiling in the labels
+      rather than the model.</p>
+      <span class="res">LLM, RAG and hybrid rows run next. <a href="https://github.com/fahadfarid51/complaint-intel" style="text-decoration:underline">github.com/fahadfarid51/complaint-intel &#8599;</a></span>
     </div>
 
     <div class="blk">
